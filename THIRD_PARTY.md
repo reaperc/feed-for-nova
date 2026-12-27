@@ -1,0 +1,29 @@
+# Third-party code and data
+
+## Code
+
+- **Nova Rediscovery Companion** ([FrontLines/nova-rediscovery-companion](https://github.com/FrontLines/nova-rediscovery-companion), v1.0.3). This app is an adapted copy, made by way of [Feed for Nocebo](https://github.com/reaperc/feed-for-nocebo). MIT License, Copyright (c) 2026 Nova Rediscovery Companion Contributors. Full text: [LICENSE](LICENSE).
+- **Kotlin standard library** 1.9.24, by JetBrains s.r.o. and the Kotlin Programming Language contributors. It isn't in this source tree, but a built APK contains it. Apache License 2.0. Full text: [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt).
+
+The files under `app/src/main/aidl` only declare the names and calls that a launcher uses to talk to a feed app.
+
+`app/src/std` holds one small class that was written for this app. It takes the place of a class with the same name in Kotlin's library, which this build can't turn into Android code.
+
+## Data and pictures
+
+None of this is in the source code or the APK. The app loads it while you use it.
+
+- **Weather, sunrise, sunset, UV, and city search:** [Open-Meteo](https://open-meteo.com/), under CC BY 4.0.
+- **Air quality:** the [Copernicus Atmosphere Monitoring Service](https://atmosphere.copernicus.eu/), through Open-Meteo.
+- **Exchange rates:** [Frankfurter](https://frankfurter.dev/).
+- **Word of the day:** [Wiktionary](https://en.wiktionary.org/), under CC BY-SA 4.0. The app shortens the meanings.
+- **Earthquakes:** the [US Geological Survey](https://earthquake.usgs.gov/).
+- **On this day:** [Wikipedia](https://en.wikipedia.org/), under CC BY-SA 4.0.
+- **Picture of the day:** [NASA](https://science.nasa.gov/). Many of these pictures belong to their photographers. The card names the owner and links to NASA's page.
+- **Topics:** [Bing News](https://www.bing.com/news), whose feeds are for personal, non-commercial reading. Each story names its publisher.
+- **Finding podcasts:** Apple's podcast search.
+- **Videos:** YouTube's own player, unchanged.
+
+Stories, videos, and episodes belong to the people who published them.
+
+The pictures in `docs/pictures` were drawn for this project. Their letters are drawn from [Inter](https://rsms.me/inter/), under the SIL Open Font License 1.1.

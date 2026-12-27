@@ -1,2 +1,105 @@
-# feed-for-nova
-News Feed for Nova Launcher
+<p align="center">
+  <img src="docs/pictures/swipe.svg" width="100%" alt="Feed for Nova. News, one swipe away: a black news feed slides in over the home screen.">
+</p>
+
+<h1 align="center">Feed for Nova</h1>
+
+<p align="center">
+  <b>An unofficial news feed for <a href="https://novalauncher.com">Nova Launcher</a>.</b><br>
+  Made for Android 12 and newer, without root, Shizuku, or ADB.
+</p>
+
+<p align="center">
+  <a href="#where-it-stands"><b>Where it stands</b></a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a>
+</p>
+
+Swipe right on Nova's first home screen, and there used to be news. In December 2026, an update to the Google app put an end to that for many people. This app puts a feed back in the same spot, and adds one that you fill with your own websites, YouTube channels, and podcasts.
+
+It's the sister of [Feed for Nocebo](https://github.com/reaperc/feed-for-nocebo), and nearly all of the code is the same. Both are based on [Nova Rediscovery Companion](https://github.com/FrontLines/nova-rediscovery-companion) by FrontLines and contributors, who did the original work and worked out how to connect to Nova. If you want something for Nova that's ready to install today, start there.
+
+None of this is made or approved by Nova, Nocebo, or Google.
+
+<br>
+
+## Where it stands
+
+**This one is early, and there's no download yet.** The app builds and passes its tests in a simulated Android. What's missing is somebody swiping right in the real Nova Launcher and seeing the feed open. Until that has happened, all you'll find here is the code.
+
+The parts it shares with Feed for Nocebo have had more use. Its [tests page](https://github.com/reaperc/feed-for-nocebo/blob/main/docs/testing.md) says what works on a real phone over there.
+
+<br>
+
+## What you get
+
+<p align="center">
+  <img src="docs/pictures/feed.svg" width="100%" alt="Two sample screens. Left: My feed with snow, a video, and a podcast. Right: an article in the reading view, read aloud.">
+</p>
+
+- **Four tabs.** Discover, Google News, *My feed*, and Read later.
+- ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
+- **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like.
+- **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
+- **Something to read offline,** saved while you're on Wi-Fi.
+- **No tracking,** and no server of its own. Stories that Google marks as ads are hidden, unless you turn that off.
+
+<p align="center">
+  <img src="docs/pictures/shapes.svg" width="100%" alt="One sample feed that changes through seven feed styles: Cards, Outlined, Bubbles, Glass, Big pictures, Compact list, and Divider lines.">
+</p>
+
+It starts out in AMOLED black. From there you have 26 color styles and seven feed styles, and you can share your look as a short code. Codes work in both apps, so a friend on Nocebo can use yours.
+
+The [Feed for Nocebo page](https://github.com/reaperc/feed-for-nocebo#readme) has the full tour.
+
+<sub>The pictures on this page are drawings of the app, not screenshots, and the stories in them are made up.</sub>
+
+<br>
+
+## Before you sign in to Google
+
+You don't have to sign in. Only Discover and personal stories need it, and everything else works without it. In this app, there's a good reason to leave it at that.
+
+**Nova only connects to a feed app that Android leaves open to debugging.** Nova Rediscovery Companion tried it without, and Nova never connected. So this app has to be open as well, and that means others could copy its data in two ways:
+
+- with a computer that your phone trusts, while USB or wireless debugging is on
+- with an app that you allow to use Shizuku
+
+That data is your sites, your notes, and your saved stories. If you're signed in, it's also your Google sign-in, which could let somebody into your account. With debugging off and no Shizuku, nobody gets in this way.
+
+The app warns you before it opens Google's sign-in page, though it only mentions USB debugging and a computer so far. If you sign in anyway, keep all three off.
+
+**You're also trusting this app with your sign-in.** You type your password on Google's own page, but that page opens inside this app. The app doesn't read your password. Still, any app that shows a web page this way could, so have a look at the code or build it yourself.
+
+**And Google might not like it.** Google limits signing in from inside other apps, so this app tells Google that it's Chrome. Google could block that or send you a security alert. Doing that, hiding ads, and loading extra stories in the background may also be against Google's terms.
+
+<br>
+
+## Setting it up
+
+These steps are for a copy you [built yourself](docs/build.md). The names in Nova's settings can differ between versions.
+
+> [!IMPORTANT]
+> This app is open to debugging, because Nova won't connect to it otherwise. Read [Before you sign in to Google](#before-you-sign-in-to-google) first.
+
+1. Uninstall **Nova Google Companion**, **Nova Rediscovery Companion**, **Nova Feed Companion**, or any other feed app for Nova. They all share one app ID, because that's the only one Nova looks for. Feed for Nocebo can stay.
+2. Install the APK and open **Feed for Nova (test)**. Allow **Display over other apps**, so the feed can slide over your home screen. If Android refuses, open the app's App info page, tap the three dots, choose **Allow restricted settings**, and try again.
+3. In Nova's settings, look for **Feed page**, turn it on, and set **Feed provider** to **Google**. Under **Home screen**, turn **Infinite scroll** off.
+4. In your phone's settings, go to Apps, open **Nova Launcher**, and tap **Force stop**. Press Home, then swipe right on the first home screen.
+
+Coming from Feed for Nocebo? Save a backup there, and restore it here. Your sites, widgets, and look come along.
+
+**If the feed doesn't open,** restart your phone and try once more. On a Samsung, also set the app's battery use to **Unrestricted**. Then please open an [issue](../../issues) and say which phone and which Nova version you have. **Copy diagnostics** in the app's settings gives you the technical details to paste in, without your account or your lists.
+
+<br>
+
+## More to read
+
+- [Privacy](docs/privacy.md) explains each permission and lists everything the app connects to.
+- [Known limits](docs/limits.md) covers what the app can't do.
+- [Build it yourself](docs/build.md) has the steps, and explains how the app connects to Nova.
+- [What's been tested](docs/testing.md), and what hasn't.
+
+## License
+
+The app is under the MIT license. [LICENSE](LICENSE) has the original project's copyright notice next to this one's. The app also contains the Kotlin standard library, which has its own license. [THIRD_PARTY.md](THIRD_PARTY.md) has the details, along with the services the app gets its data from.
+
+Nova, Nocebo, Google, Discover, Google News, YouTube, Chrome, Android, and the other names on this page belong to their owners. They're only here to say what the app works with.

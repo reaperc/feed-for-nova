@@ -1,0 +1,55 @@
+# Privacy
+
+[Back to the main page](../README.md)
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| Internet, network state | To load the feeds, and to know when you're on Wi-Fi |
+| Display over other apps | To slide the feed over the home screen |
+| Notifications | For alerts. Android only asks when you turn one on. |
+| Read calendar | To show your next events in the Calendar widget. Android only asks when you turn that widget on. The app doesn't save your events or send them anywhere. |
+| Foreground service (also for media), wake lock | To keep a podcast or My radio playing while the feed is closed or the screen is off |
+
+The app never asks for your location. Only Nova Launcher can connect to the feed.
+
+Nova only connects to an app that Android leaves open to debugging. With USB or wireless debugging on, a computer that your phone trusts could copy this app's data, a Google sign-in included. So could an app that you allow to use Shizuku. [The main page](../README.md#before-you-sign-in-to-google) has more on that.
+
+While a link opens, the app shows a picture of the feed so that your home screen doesn't flash by. The picture is only kept in memory, and it's gone once you're back.
+
+## What the app connects to
+
+The app has no tracking, no analytics, and no server of its own. Your lists, notes, hidden words, calendar events, and reading recap stay on your phone. Any site it loads from sees your phone's internet address, like in a browser.
+
+| What you use | Where it connects |
+| --- | --- |
+| Discover and News | Google |
+| Sites, comics, and podcasts in *My feed* | The sites you add, and wherever they keep their pictures and episodes |
+| YouTube channels and videos | YouTube. On Wi-Fi that includes videos that start by themselves. While you add a channel, the app may open its page out of sight, and YouTube can set cookies then. |
+| Topics | Bing News gets the topic you typed |
+| Looking for a podcast | Apple gets the name you typed |
+| Weather, once you type a town | Open-Meteo gets the town and its place on the map |
+| Card of the day, once a day | NASA and Wikipedia |
+| Sun and air widget | Open-Meteo gets your town's place on the map |
+| Exchange rates widget | Frankfurter gets the currencies you picked |
+| Word of the day widget, once a day | Wiktionary |
+| Earthquakes widget | The US Geological Survey. It sends the same list to everyone, and your phone picks out the ones near you, so it never learns your town. |
+| Adding a city to World clocks | Nothing if what you typed is on your phone's own list of cities. Otherwise, Open-Meteo gets it. |
+| Reading view and Read later | The article's own site. For a story from News, Google comes first, because only Google knows where the article is. |
+| My radio | The same places as when you open a saved article or play an episode yourself |
+| Saving for offline, on Wi-Fi only | The same sites and podcasts that you added |
+
+Sun and air, Exchange rates, Word of the day, and Earthquakes only connect while you have them turned on. The app keeps each one's last answer on your phone, so there's something to show if the service doesn't answer.
+
+You can turn off the card of the day and saving for offline. This version doesn't look for updates, so it never contacts GitHub. With an alert on, the app also asks those channels and shows every few hours in the background.
+
+When the app reads an article out loud, in the reading view or on My radio, it uses a voice that works on your phone itself. The text isn't sent to a voice service.
+
+A style code holds your colors, feed style, font, status bar, and a few other choices about the look, and nothing else. Your phone makes the code, and it only goes where you send it.
+
+A backup file holds your settings, lists, notes, countdowns, clocks, currencies, and town in plain text, so anyone who opens it can read them. Your Google sign-in and your calendar events aren't in it.
+
+## What Copy diagnostics holds
+
+Your phone model, versions, app settings, counts, errors, and times. It has no account details, and it doesn't list your sites, notes, calendar events, or hidden words. It only goes to your clipboard, and you decide where to paste it.

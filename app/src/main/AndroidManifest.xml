@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nocebo Launcher looks for its companion by this package name and by the
+     com.android.launcher3.WINDOW_OVERLAY service below. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="boo.noce.companion"
+    android:versionCode="37"
+    android:versionName="1.0.3-unofficial.37">
+
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- For a podcast that goes on while the feed is closed or the screen is off -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Only asked for when the person turns on alerts for a channel -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Only asked for when the person turns on the calendar widget. Events are read and never sent anywhere -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Only asked for when the person taps Update, to hand this app's own new version to Android's installer -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <queries>
+        <package android:name="boo.noce.launcher" />
+        <package android:name="boo.noce.launcher.dev" />
+        <!-- Places the swipe can open Discover in -->
+        <package android:name="com.google.android.googlequicksearchbox" />
+        <package android:name="com.brave.browser" />
+        <!-- The phone's voice, for listening to an article -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:name="android.app.Application"
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_app"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GlassDiscover"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name="com.custom.glassdiscover.MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.GlassDiscover"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shows a picture of the feed while another app opens over it, so the home screen doesn't -->
+        <activity
+            android:name="com.custom.glassdiscover.overlay.Doorway"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Doorway" />
+
+        <!-- Exported so Nocebo can bind it; CallerGuard refuses every other app -->
+        <service
+            android:name="com.custom.glassdiscover.overlay.DiscoverOverlayService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.launcher3.WINDOW_OVERLAY" />
+                <data android:scheme="app" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.custom.glassdiscover.listen.PodcastService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <service
+            android:name="com.custom.glassdiscover.mine.Alerts$Look"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
+            android:name="com.custom.glassdiscover.mine.Offline$Save"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Hears from Android's installer how an update went -->
+        <receiver
+            android:name="com.custom.glassdiscover.web.Updater$Done"
+            android:exported="false" />
+    </application>
+</manifest>

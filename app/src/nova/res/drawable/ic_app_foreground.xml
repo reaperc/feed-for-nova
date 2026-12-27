@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original artwork: a four-pointed star over one story card -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFD166" android:pathData="M54,24C56,37 60,41 73,43C60,45 56,49 54,62C52,49 48,45 35,43C48,41 52,37 54,24z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M36,66h36a4,4 0,0 1,4 4v2h-44v-2a4,4 0,0 1,4 -4z" />
+    <path android:fillColor="#D9C2EE" android:pathData="M32,75h44v3a4,4 0,0 1,-4 4h-36a4,4 0,0 1,-4 -4z" />
+</vector>

@@ -1,0 +1,676 @@
+// Works on both tabs: a share button on each story, hiding stories by word or site, and picture
+// and spacing options. Everything happens on the phone; the page is only read and restyled.
+(() => {
+  const news = location.hostname === 'news.google.com';
+  const opts = () => window.__feedOptions || {};
+  const dark = () => !!window.__feedBlack;
+  const { googleHost, storiesIn, linkIn, clean } = window.__feedShared;
+
+  // ---- finding stories -------------------------------------------------------------------
+
+
+  const discoverStories = () => {
+    const list = window.__feedList;
+    if (!list || !list.isConnected) return [];
+    return storiesIn(list).map(box => {
+      const found = linkIn(box);
+      const url = found && found.url, link = found && found.a;
+      const head = box.querySelector('[role="heading"], h1, h2, h3, h4');
+      const title = clean(head && head.textContent) || clean(link && (link.getAttribute('aria-label') || link.textContent));
+      return { box, url: url && url.href, host: url && url.hostname, title };
+    });
+  };
+
+  const READ = 'a[href*="/read/"], a[href*="/articles/"]';
+  const newsStories = () => {
+    const seen = new Set(), out = [];
+    document.querySelectorAll(READ).forEach(a => {
+      const title = clean(a.textContent);
+      if (!title) return; // the picture's copy of the same link
+      let box = a.closest('article');
+      for (let el = a.parentElement, i = 0; !box && el && i < 6; el = el.parentElement, i++) {
+        if (el.querySelector('button')) box = el;
+      }
+      if (!box || seen.has(box)) return;
+      seen.add(box);
+      out.push({ box, url: new URL(a.getAttribute('href'), location.href).href, host: null, title });
+    });
+    return out;
+  };
+
+  // The publisher's name: the first short line that is neither the headline nor the age
+  const AGE = /^(·\s*)?(\d+\s*(m|h|d|w|mo|y|mins?|minutes?|hrs?|hours?|days?|weeks?|months?|分|時間|日|週間|か月|ヶ月)\s*(ago|前)?|yesterday|just now|昨日|[·•])$/i;
+  const sourceOf = (s) => {
+    if (s.source !== undefined) return s.source;
+    s.source = '';
+    for (const el of s.box.querySelectorAll('*')) {
+      if (el.closest('.feed-tool, button, [role="button"], [role="tooltip"], [role="heading"], h1, h2, h3, h4, time, svg, style, script')) continue;
+      const t = clean(Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' '));
+      if (t.length < 2 || t.length > 60 || AGE.test(t) || t === s.title || s.title.includes(t)) continue;
+      s.source = t.replace(/\s*[·•].*$/, '');
+      break;
+    }
+    return s.source;
+  };
+
+  // A Discover story with only a thumbnail. Remembered, because a hidden story has no size.
+  const isSmall = (s) => {
+    if (news) return false;
+    if (s.box.__feedSmall === undefined) {
+      const screen = document.documentElement.clientWidth;
+      const sizes = Array.from(s.box.querySelectorAll('img')).map(i => i.getBoundingClientRect()).filter(r => r.width >= 56 && r.height >= 56);
+      if (!screen || !sizes.length) return false;
+      s.box.__feedSmall = sizes.every(r => r.width < screen * 0.45);
+    }
+    return s.box.__feedSmall;
+  };
+
+  const later = window.location.hostname === 'my-feed.invalid' && /^\/later/.test(location.pathname);
+
+  // ---- hiding ----------------------------------------------------------------------------
+
+  const plain = t => clean(t).normalize('NFKC').toLowerCase();
+  const noSpaces = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/; // Japanese, Chinese, Korean
+  let ads = 0;
+  let rulesFor = null, rules = [];
+  const readRules = () => {
+    const key = JSON.stringify(opts().hidden || []);
+    if (key === rulesFor) return;
+    rulesFor = key;
+    rules = (opts().hidden || []).map(entry => {
+      const text = plain(entry);
+      if (text.startsWith('site:')) {
+        const name = text.slice(5).trim();
+        return s => !!name && !!s.box && plain(sourceOf(s)) === name;
+      }
+      const site = text.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+      if (!/\s/.test(text) && /^[^.]+(\.[^.]+)*\.[a-z]{2,}$/.test(site)) {
+        return s => !!s.host && (s.host === site || s.host.endsWith('.' + site));
+      }
+      if (noSpaces.test(text)) return s => s.text.includes(text);
+      // Whole words only, so that "cat" doesn't hide "education"
+      const word = new RegExp('(^|[^\\p{L}\\p{N}])' + text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}\\p{N}])', 'u');
+      return s => word.test(s.text);
+    });
+  };
+  const setHidden = (el, hide) => {
+    if (hide === el.hasAttribute('data-feed-hidden')) return;
+    if (hide) {
+      el.setAttribute('data-feed-hidden', '');
+      el.style.setProperty('display', 'none', 'important');
+    } else {
+      el.removeAttribute('data-feed-hidden');
+      el.style.removeProperty('display');
+    }
+  };
+  // ---- ads -------------------------------------------------------------------------------
+
+  // Google's own label, alone or followed by the advertiser: "Sponsored", "Ad · Shop", "広告"
+  const AD_LABEL = /^(ad|ads|sponsored|advertisement|promoted|広告|スポンサー|スポンサー広告|スポンサード|プロモーション)(\s*[·•・|:：].{0,60})?$/;
+  const AD_LINK = /(^|\.)(googleadservices\.com|doubleclick\.net|googlesyndication\.com|adservice\.google\.[a-z.]{2,6})$/;
+  const isAd = (s) => {
+    const box = s.box;
+    for (const el of box.querySelectorAll('a[href], iframe[src]')) {
+      try {
+        const u = new URL(el.getAttribute('href') || el.getAttribute('src'), location.href);
+        if (AD_LINK.test(u.hostname) || (googleHost(u.hostname) && /^\/(aclk|pagead\/)/.test(u.pathname))) return true;
+      } catch (_) {}
+    }
+    for (const el of box.querySelectorAll('*')) {
+      if (el.closest('.feed-tool') || el.closest('[role="heading"], h1, h2, h3, h4')) continue; // never judge by a headline
+      const own = plain(Array.from(el.childNodes).filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' '));
+      if (own && own !== plain(s.title) && AD_LABEL.test(own)) return true;
+      const label = el.getAttribute('aria-label');
+      if (label && label.length < 30 && AD_LABEL.test(plain(label))) return true;
+    }
+    return false;
+  };
+
+  const matches = s => rules.some(r => r(s));
+
+  // Single stories that the person swiped away, known by their number too
+  const gone = window.__feedGone = window.__feedGone || new Set();
+  (opts().goneKeys || []).forEach(n => gone.add(n));
+  const isGone = s => gone.size > 0 && !!s.url && !later && gone.has(numberOf(s));
+
+  // For My feed, which has to know this before it puts stories together in one card
+  window.__feedHides = x => {
+    readRules();
+    let u;
+    try { u = new URL(x.u); } catch (_) { return false; }
+    const s = { box: {}, url: u.href, host: u.hostname, title: x.t, source: x.s || '', text: plain(x.t + ' ' + (x.s || '')) };
+    return matches(s) || isGone(s);
+  };
+
+  // ---- opened stories --------------------------------------------------------------------
+
+  // Known by a number made from the address, so the phone keeps no list of what was read
+  const numberOf = s => {
+    if (s.box.__feedNumber === undefined || s.box.__feedNumber.url !== s.url) {
+      s.box.__feedNumber = { url: s.url, n: window.__feedShared.styleKey(/youtube\.com\/watch/.test(s.url) ? s.url : window.__feedShared.storyKey(s.url)) };
+    }
+    return s.box.__feedNumber.n;
+  };
+  const seen = window.__feedSeen = window.__feedSeen || new Set();
+  (opts().seenKeys || []).forEach(n => seen.add(n));
+  // Only what was opened before this page came is hidden: nothing disappears under the reader
+  const before = window.__feedSeenBefore = window.__feedSeenBefore || new Set(seen);
+  const hideSeen = () => opts().seen === 'hide' && !(window.location.hostname === 'my-feed.invalid' && /^\/later/.test(location.pathname)) && before.size > 0;
+  const wasSeen = s => !!s.url && before.has(numberOf(s));
+  const dim = (s) => {
+    const on = !!opts().seen && !!s.url && seen.has(numberOf(s));
+    if (on !== s.box.hasAttribute('data-feed-read')) s.box.toggleAttribute('data-feed-read', on);
+  };
+
+  window.__feedDimSame = box => box.querySelectorAll('[data-same]').forEach(a => dim({ box: a, url: a.href }));
+
+  const filter = (stories) => {
+    readRules();
+    const noAds = opts().hideAds !== false;
+    ads = 0;
+    const noSmall = opts().small === false;
+    const noSeen = hideSeen();
+    if (!rules.length && !noAds && !noSmall && !noSeen && (later || !gone.size)) {
+      if (window.__feedHidAny) stories.forEach(s => setHidden(s.box, false));
+      return 0;
+    }
+    window.__feedHidAny = true;
+    let count = 0;
+    stories.forEach(s => {
+      // Judge a story again only when its text or the list has changed
+      const key = rulesFor + noAds + noSmall + noSeen + s.box.textContent.length + (s.url || '') + isGone(s);
+      const known = s.box.__feedJudged;
+      if (known && known.key === key && !(noSmall && s.box.__feedSmall === undefined)) {
+        if (known.ad) ads++; else if (known.hide) count++;
+        setHidden(s.box, known.hide);
+        return;
+      }
+      s.text = plain(s.box.textContent + ' ' + s.title);
+      const ad = noAds && isAd(s);
+      if (ad) ads++;
+      const hide = ad || isGone(s) || matches(s) || (noSmall && isSmall(s)) || (noSeen && wasSeen(s));
+      if (hide && !ad) count++;
+      s.box.__feedJudged = { key, ad, hide };
+      setHidden(s.box, hide);
+    });
+    if (news && (rules.length || noSeen || gone.size || window.__feedHidAny)) {
+      // A group of stories: hide it when its heading matches, or when nothing in it is left
+      const groups = new Set();
+      document.querySelectorAll('a[href*="/stories/"]').forEach(a => {
+        let el = a.parentElement;
+        while (el && el !== document.body && !el.querySelector(READ)) el = el.parentElement;
+        if (!el || el === document.body || el.matches('main')) return;
+        const heading = clean(a.textContent);
+        el.__feedGroupHit = !!heading && matches({ text: plain(heading), host: null }) || (groups.has(el) && el.__feedGroupHit);
+        groups.add(el);
+      });
+      groups.forEach(el => {
+        const inside = stories.filter(s => el.contains(s.box));
+        setHidden(el, !!el.__feedGroupHit || (inside.length > 0 && inside.every(s => s.box.hasAttribute('data-feed-hidden'))));
+      });
+    }
+    return count;
+  };
+
+  // ---- buttons on each story --------------------------------------------------------------
+
+  const BOOKMARK = 'M7 4h10v16l-5-4-5 4z';
+  const ICONS = {
+    save: BOOKMARK,
+    share: 'M12 15V4M8 7.5 12 3.5l4 4M7 11H5.5v9h13v-9H17',
+    hide: 'M4 4l16 16M9.5 6.2A9.6 9.6 0 0 1 12 5.9c4.6 0 7.9 3.4 9.2 6.1a13 13 0 0 1-2.6 3.5M6.2 7.8A13.6 13.6 0 0 0 2.8 12c1.3 2.7 4.6 6.1 9.2 6.1 1.4 0 2.7-.3 3.8-.8M10 10a2.9 2.9 0 0 0 4 4'
+  };
+  // Built piece by piece, since some Google pages refuse ready-made HTML
+  const icon = (kind) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', 'aria-hidden': 'true' }).forEach(([k, v]) => svg.setAttribute(k, v));
+    const path = document.createElementNS(NS, 'path');
+    Object.entries({ fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', d: ICONS[kind] }).forEach(([k, v]) => path.setAttribute(k, v));
+    svg.appendChild(path);
+    return svg;
+  };
+  const SIZE = 40;
+  const bridge = (name, ...args) => { if (window.GlassBridge && window.GlassBridge[name]) window.GlassBridge[name](...args); };
+
+  // The story's own three-dot menu: small, near the right edge
+  const menuRect = (box, area) => {
+    if (box.__feedPin && box.__feedPin.el.isConnected) return box.__feedPin.el.getBoundingClientRect();
+    const small = Array.from(box.querySelectorAll('button, [role="button"], [aria-haspopup]'))
+      .filter(el => !el.closest('.feed-tool')).map(el => el.getBoundingClientRect())
+      .filter(r => r.width >= 8 && r.width <= 60 && r.height >= 8 && r.height <= 60 && r.right > area.right - 90);
+    return small[small.length - 1] || null;
+  };
+
+  // ---- read later -------------------------------------------------------------------------
+
+  let savedFor = null, saved = new Set();
+  const isSaved = s => {
+    if (savedFor !== opts().later) { savedFor = opts().later; saved = new Set(savedFor || []); }
+    return !!s.url && saved.has(s.url);
+  };
+  const pictureOf = s => {
+    for (const img of s.box.querySelectorAll('img')) {
+      const r = img.getBoundingClientRect(), from = img.currentSrc || img.src || '';
+      if ((r.width >= 56 || img.naturalWidth >= 200) && /^https:/.test(from)) return from;
+    }
+    return '';
+  };
+  const setSaved = (s, on) => {
+    isSaved(s); // brings the set up to date first
+    if (on) saved.add(s.url); else saved.delete(s.url);
+    opts().later = savedFor = Array.from(saved);
+    bridge('saveLater', s.title, s.url, sourceOf(s) || '', s.picture || '', on);
+    if (later) { setHidden(s.box, !on); if (window.__later) window.__later.changed(on ? 1 : -1); }
+    window.__feedToolsRun();
+  };
+  const toggleSaved = (s) => {
+    const on = !isSaved(s);
+    // Kept for an undo, which would otherwise lose the picture of a hidden story
+    s.picture = pictureOf(s);
+    setSaved(s, on);
+    showUndo(on ? opts().savedLabel || 'Saved to Read later' : opts().removedLabel || 'Removed from Read later', () => setSaved(s, !on), true);
+  };
+  window.__feedSaved = list => { opts().later = list; window.__feedToolsRun(); };
+
+  const button = (kind, label, press) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'feed-tool feed-' + kind;
+    btn.setAttribute('aria-label', label);
+    btn.appendChild(icon(kind));
+    // Keep the press away from the story underneath, which would open
+    const stop = e => e.stopPropagation();
+    ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'keydown'].forEach(t => btn.addEventListener(t, stop, { passive: true }));
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); press(btn.__story); });
+    return btn;
+  };
+
+  const place = (btn, x, y) => {
+    x = Math.round(x); y = Math.round(y);
+    if (btn.__x === x && btn.__y === y) return;
+    btn.__x = x; btn.__y = y;
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  };
+
+  const addButtons = (s) => {
+    const area = s.box.getBoundingClientRect();
+    if (area.height < 40) return null;
+    // Rows that aren't stories, such as Google's own line at the end, get no buttons
+    if (!s.url && !(s.title && s.box.__feedPin)) return null;
+    const wanted = [];
+    if (opts().share !== false && s.url) wanted.push('share');
+    if (opts().hideButton !== false && (s.host || sourceOf(s))) wanted.push('hide');
+    if (opts().save && s.url) wanted.push('save');
+    const have = s.box.__feedButtons = s.box.__feedButtons || {};
+    Object.keys(ICONS).forEach(kind => {
+      if (!wanted.includes(kind)) { if (have[kind]) { have[kind].remove(); delete have[kind]; } return; }
+      if (!have[kind] || !have[kind].isConnected) {
+        have[kind] = kind === 'share'
+          ? button(kind, opts().shareLabel || 'Share story', x => bridge('share', x.title, x.url))
+          : kind === 'save' ? button(kind, opts().saveLabel || 'Save to Read later', toggleSaved)
+          : button(kind, opts().hideLabel || 'Hide this site', hideSite);
+        if (window.getComputedStyle(s.box).position === 'static') s.box.style.setProperty('position', 'relative', 'important');
+        s.box.appendChild(have[kind]);
+      }
+      have[kind].__story = s;
+      if (kind === 'save') {
+        const on = isSaved(s);
+        if (have.save.__on !== on) {
+          have.save.__on = on;
+          have.save.setAttribute('aria-pressed', on);
+          have.save.querySelector('path').setAttribute('fill', on ? 'currentColor' : 'none');
+        }
+      }
+    });
+    return { s, wanted, have, area };
+  };
+
+  const measure = ({ s, wanted, have }) => {
+    const area = s.box.getBoundingClientRect();
+    const menu = menuRect(s.box, area);
+    const right = (menu ? menu.left : area.right - 8) - area.left;
+    const L = window.__feedLearned;
+    const usual = L && (L[isSmall(s) ? 'small' : 'big'] || L.big || L.small); // added stories have no menu to line up with
+    const same = s.box.querySelector('.same'), under = same ? same.offsetHeight : 0; // the list in a card of several sites
+    const y = menu ? menu.top + menu.height / 2 - SIZE / 2 - area.top : (news ? 0 : area.height - under - SIZE / 2 - (usual ? usual.middle : 26));
+    return () => wanted.forEach((kind, i) => place(have[kind], right - SIZE * (i + 1), y));
+  };
+
+  // Adds the publisher to the hidden list: its address, and its name for Google News
+  const hideSite = (s) => {
+    const list = opts().hidden = opts().hidden || [];
+    const name = sourceOf(s);
+    const entries = [];
+    // YouTube is one address for every channel, so there only the channel's name counts
+    if (s.host && !(name && /(^|\.)(youtube\.com|youtu\.be)$/.test(s.host))) entries.push(s.host.replace(/^(www|m|amp)\./, ''));
+    if (name) entries.push('site:' + name);
+    const added = entries.filter(e => !list.some(x => plain(x) === plain(e)));
+    if (!added.length) return;
+    list.push(...added);
+    added.forEach(e => bridge('setHidden', e, true));
+    window.__feedToolsRun();
+    showUndo(name || entries[0], () => {
+      opts().hidden = list.filter(x => !added.includes(x));
+      added.forEach(e => bridge('setHidden', e, false));
+      window.__feedToolsRun();
+    });
+  };
+
+  let undoTimer;
+  const showUndo = (name, undo, whole) => {
+    let bar = document.getElementById('feed-undo');
+    if (bar) bar.remove();
+    bar = document.createElement('div');
+    bar.id = 'feed-undo';
+    bar.className = 'feed-tool';
+    const text = document.createElement('span');
+    text.textContent = whole ? name : (opts().hiddenLabel || 'Hidden: %s').replace('%s', name);
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.textContent = opts().undoLabel || 'Undo';
+    back.addEventListener('click', e => { e.stopPropagation(); clearTimeout(undoTimer); bar.remove(); undo(); });
+    bar.append(text, back);
+    document.body.appendChild(bar);
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => bar.remove(), 8000);
+  };
+
+  // ---- a swipe to the right on a story -----------------------------------------------------
+
+  // The app tells where the finger went down and how far it has gone since. To the left belongs to closing the
+  // feed. A short way saves the story, and past the middle of the screen hides it. Letting go before that does nothing.
+  const makeSwipe = () => {
+    const NONE = 0, SAVE = 1, HIDE = 2;
+    let s = null, pane = null, stage = NONE, was = null, clipped = null, far = 0;
+    const wide = () => document.documentElement.clientWidth || window.innerWidth;
+    const canHide = () => !later && opts().storySwipe === 'both';
+    const slides = (el, box) => {
+      for (let e = el; e && e !== box; e = e.parentElement) {
+        if (e.scrollWidth > e.clientWidth + 8 && /auto|scroll/.test(window.getComputedStyle(e).overflowX)) return true;
+      }
+      return false;
+    };
+    const at = (x, y) => (news ? newsStories() : discoverStories()).find(t => {
+      if (!t.url || t.box.closest('[data-feed-hidden]')) return false;
+      const r = t.box.getBoundingClientRect();
+      return r.height > 40 && y >= r.top && y <= r.bottom && x >= r.left && x <= r.right;
+    });
+    const draw = () => {
+      const c = window.__feedShared.colors(dark());
+      const on = isSaved(s);
+      pane.style.background = stage === HIDE ? c.ink : stage === SAVE ? c.accent : c.card;
+      pane.style.color = stage === HIDE ? c.page : stage === SAVE ? c.onAccent : c.soft;
+      pane.textContent = '';
+      const words = document.createElement('span');
+      words.textContent = stage === HIDE ? opts().swipeHide || 'Hide story' : on ? opts().swipeRemove || 'Remove' : opts().swipeSave || 'Save';
+      pane.append(icon(stage === HIDE ? 'hide' : 'save'), words);
+    };
+    const tidy = () => {
+      const box = s.box;
+      if (was[0]) box.style.setProperty('transform', was[0], was[1]); else box.style.removeProperty('transform');
+      if (clipped) { if (clipped[1]) clipped[0].style.setProperty('overflow-x', clipped[1], clipped[2]); else clipped[0].style.removeProperty('overflow-x'); }
+      pane.remove();
+      s = pane = was = clipped = null;
+    };
+    const put = d => {
+      far = d;
+      s.box.style.setProperty('transform', `translateX(${d}px)`, 'important');
+      pane.style.width = d + 'px';
+    };
+    // From where it is now to its end, in step with the screen
+    const run = (to, then) => {
+      const from = far, ms = 170, begun = performance.now();
+      if (opts().animate === false || from === to) { put(to); then(); return; }
+      const step = now => {
+        if (!s) return;
+        const k = Math.min(1, Math.max(0, (now - begun) / ms)), eased = 1 - (1 - k) * (1 - k);
+        put(from + (to - from) * eased);
+        if (k < 1) requestAnimationFrame(step); else then();
+      };
+      requestAnimationFrame(step);
+    };
+    // The stories below move up into the empty place instead of jumping there
+    const leave = (story, act) => {
+      const high = window.innerHeight * 1.5;
+      const below = opts().animate === false ? [] : (news ? newsStories() : discoverStories())
+        .map(t => [t.box, t.box.getBoundingClientRect().top]).filter(([b, top]) => b !== story.box && top > 0 && top < high);
+      act();
+      below.forEach(([b, top]) => {
+        const by = top - b.getBoundingClientRect().top;
+        if (Math.abs(by) > 1 && b.animate) b.animate([{ transform: `translateY(${by}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.3,1)' });
+      });
+    };
+    const setGone = (story, on) => {
+      // A card with several sites is one story, so it goes as a whole
+      const all = story.box.__stack ? story.box.__stack.map(x => numberOf({ box: {}, url: new URL(x.u).href })) : [numberOf(story)];
+      all.forEach(n => { if (on) gone.add(n); else gone.delete(n); bridge('hideStory', n, on); });
+      window.__feedToolsRun();
+    };
+    const said = what => bridge('swiped', what);
+    return {
+      busy: () => !!s,
+      start: (px, py) => {
+        if (s || !opts().storySwipe) return;
+        const k = window.devicePixelRatio || 1, x = px / k, y = py / k;
+        const story = at(x, y);
+        const under = document.elementFromPoint && document.elementFromPoint(x, y);
+        if (!story || slides(under, story.box)) return said(story ? 'a row that slides' : 'no story there');
+        s = story;
+        stage = NONE;
+        far = 0;
+        s.picture = pictureOf(s);
+        const box = s.box, r = box.getBoundingClientRect();
+        was = [box.style.getPropertyValue('transform'), box.style.getPropertyPriority('transform')];
+        // The story goes past the edge of the screen, which must not make the page wider
+        const holder = box.parentElement;
+        clipped = [holder, holder.style.getPropertyValue('overflow-x'), holder.style.getPropertyPriority('overflow-x')];
+        holder.style.setProperty('overflow-x', 'clip', 'important');
+        pane = document.createElement('div');
+        pane.id = 'feed-swipe';
+        pane.className = 'feed-tool';
+        const top = Math.max(0, r.top), bottom = Math.min(window.innerHeight, r.bottom);
+        Object.assign(pane.style, { left: r.left + 'px', top: top + 'px', height: Math.max(0, bottom - top) + 'px', width: '0px' });
+        document.body.appendChild(pane);
+        draw();
+      },
+      move: px => {
+        if (!s) return;
+        const d = Math.min(wide(), Math.max(0, px / (window.devicePixelRatio || 1)));
+        put(d);
+        const now = canHide() && d > wide() * 0.5 ? HIDE : d > Math.min(96, wide() * 0.22) ? SAVE : NONE;
+        if (now !== stage) { stage = now; draw(); bridge('tick'); }
+      },
+      end: kept => {
+        if (!s) return;
+        const story = s, what = kept ? stage : NONE;
+        if (what === NONE) { said('let go'); return run(0, tidy); }
+        if (what === SAVE && !later) {
+          said(isSaved(story) ? 'removed' : 'saved');
+          return run(0, () => { tidy(); toggleSaved(story); });
+        }
+        said(what === HIDE ? 'hidden' : 'removed');
+        run(wide(), () => {
+          leave(story, () => {
+            tidy();
+            if (what === HIDE) setGone(story, true); else toggleSaved(story);
+          });
+          if (what === HIDE) showUndo(opts().goneLabel || 'Story hidden', () => setGone(story, false), true);
+        });
+      }
+    };
+  };
+  if (!(window.__feedSwipe && window.__feedSwipe.busy())) window.__feedSwipe = makeSwipe();
+
+  // ---- pictures and spacing --------------------------------------------------------------
+
+  const hidePictures = (s) => {
+    if (!news && !s.box.__feedKey) return; // the page script measures the story first
+    isSmall(s);
+    s.box.querySelectorAll('img').forEach(img => {
+      const r = img.getBoundingClientRect();
+      if (r.width < 56 || r.height < 56) return; // the source's small logo stays
+      let el = img;
+      while (el.parentElement && el.parentElement !== s.box && Math.abs(el.parentElement.getBoundingClientRect().height - r.height) < 6 &&
+        !clean(el.parentElement.textContent)) el = el.parentElement;
+      el.style.setProperty('display', 'none', 'important');
+    });
+  };
+
+  // ---- running ---------------------------------------------------------------------------
+
+  const style = () => {
+    let el = document.getElementById('feed-tools-style');
+    if (!el) {
+      el = document.createElement('style');
+      el.id = 'feed-tools-style';
+      document.head.appendChild(el);
+    }
+    const c = window.__feedShared.colors(dark()), back = c.box === 'filled' || c.shape === 'big' && !!(window.__mine || window.__later) ? c.card : /^(bubbles|glass)$/.test(c.shape) ? 'transparent' : c.page;
+    const css = `[data-feed-read]{opacity:.45!important}` + `.feed-share,.feed-hide,.feed-save{position:absolute!important;z-index:3;width:${SIZE}px;height:${SIZE}px;padding:10px;margin:0;border:0;` +
+      `border-radius:50%;background:${back};color:${c.soft};box-sizing:border-box;line-height:0;cursor:pointer}` +
+      `.feed-share:active,.feed-hide:active,.feed-save:active,.feed-save[aria-pressed="true"]{color:${c.accent}}` +
+      `#feed-swipe{position:fixed!important;z-index:9998;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;pointer-events:none;font:600 14px Roboto,system-ui,sans-serif}#feed-swipe svg{flex:0 0 auto}` +
+      `#feed-undo{position:fixed!important;left:12px;right:12px;bottom:calc(16px + var(--feed-low,0px));z-index:9999;display:flex;align-items:center;justify-content:space-between;` +
+      `padding:6px 8px 6px 16px;border-radius:12px;border:1px solid ${c.soft};background:${c.card};color:${c.ink};font:14px Roboto,system-ui,sans-serif}` +
+      `#feed-undo button{min-height:40px;padding:0 14px;border:0;background:none;color:${c.accent};font:inherit;font-weight:600}`;
+    if (el.textContent !== css) el.textContent = css;
+  };
+
+  // ---- the reading view --------------------------------------------------------------------
+
+  // Only a tap on the story itself. Menus, tabs and Google's own links work as always.
+  // Every opened story is remembered; it opens here only if that was chosen, and on Read later
+  if (!window.__feedReads) {
+    window.__feedReads = true;
+    document.addEventListener('click', e => window.__feedRead && window.__feedRead(e), true);
+  }
+  window.__feedRead = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.target.closest('.feed-tool, button, [role="button"]') ) return;
+    const s = a.hasAttribute('data-same') ? { box: a, url: a.href, title: a.__story.t, source: a.__story.s } : (news ? newsStories() : discoverStories()).find(x => x.box.contains(a) && x.url);
+    if (!s) return;
+    if (news ? !a.matches(READ) : !(window.__feedShared.articleUrl(a.getAttribute('href')))) return;
+    bridge('counted', a.hasAttribute('data-sound') ? 'episode' : /^https?:\/\/((www\.|m\.)?youtube\.com|youtu\.be)\//.test(s.url) ? 'video' : 'story', sourceOf(s) || '');
+    if (opts().seen && !seen.has(numberOf(s))) {
+      seen.add(numberOf(s));
+      bridge('opened', numberOf(s));
+      setTimeout(() => dim(s), 500);
+    }
+    if (a.hasAttribute('data-sound')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      bridge('episode', s.url);
+      return;
+    }
+    if (!(later || opts().read) || !(window.GlassBridge && window.GlassBridge.read)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    bridge('read', s.title, news ? new URL(a.getAttribute('href'), location.href).href : s.url, sourceOf(s) || '', pictureOf(s));
+  };
+
+  let last = '';
+  let shown = [];
+
+  // Only stories near the screen; the others get theirs on the way. Reading all positions first
+  // and writing after keeps scrolling smooth in a long feed.
+  const decorate = (stories) => {
+    const reach = window.innerHeight * 3;
+    const near = stories.filter(s => {
+      const r = s.box.getBoundingClientRect();
+      return r.bottom > -reach && r.top < window.innerHeight + reach;
+    });
+    near.map(addButtons).filter(Boolean).map(measure).forEach(write => write());
+    near.forEach(s => {
+      if (opts().pictures === false) hidePictures(s);
+      if (!news && opts().wide) s.box.style.setProperty('margin-bottom', '20px', 'important');
+      dim(s);
+      if (s.box.__stack) window.__feedDimSame(s.box);
+      if (window.__feedLookStory) window.__feedLookStory(s.box, news);
+      s.box.__feedDecorated = true;
+    });
+  };
+  const ahead = () => decorate(shown.filter(s => !s.box.__feedDecorated && s.box.isConnected));
+  const run = () => {
+    if (!document.body || !document.head) return;
+    style();
+    if (window.__mine && window.__mine.restack) window.__mine.restack();
+    const stories = news ? newsStories() : discoverStories();
+    const hidden = filter(stories);
+    shown = stories.filter(s => !s.box.closest('[data-feed-hidden]'));
+    decorate(shown);
+    const shared = shown.filter(s => s.box.__feedButtons && s.box.__feedButtons.share).length;
+    const counts = `stories=${stories.length} shared=${shared} hidden=${hidden} ads=${ads}`;
+    if (stories.length && counts !== last) {
+      last = counts;
+      console.log('[GlassDiscover] ' + counts);
+    }
+  };
+
+  // ---- a story by chance -------------------------------------------------------------------
+
+  // Never the same one twice while this page lives, and never one that was opened before
+  const picked = window.__feedPicked = window.__feedPicked || new Set();
+  const fresh = url => { const n = window.__feedShared.styleKey(/youtube\.com\/watch/.test(url) ? url : window.__feedShared.storyKey(url)); return !picked.has(n) && (later || !seen.has(n)) && !gone.has(n); };
+  const onScreen = box => { const r = box.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+  const land = (s) => {
+    picked.add(numberOf(s));
+    if (!document.getElementById('feed-pick-style')) {
+      const el = document.createElement('style');
+      el.id = 'feed-pick-style';
+      const c = window.__feedShared.colors(dark());
+      el.textContent = `@keyframes feed-pick{0%{transform:scale(.94);opacity:.3}45%{transform:scale(1.02);opacity:1}100%{transform:none}}[data-feed-pick]{outline:2px solid ${c.accent}!important;outline-offset:-2px;border-radius:16px}[data-feed-pick="move"]{animation:feed-pick .5s cubic-bezier(.2,.9,.25,1)}`;
+      document.head.appendChild(el);
+    }
+    document.querySelectorAll('[data-feed-pick]').forEach(e => e.removeAttribute('data-feed-pick'));
+    s.box.scrollIntoView({ block: 'center' });
+    s.box.setAttribute('data-feed-pick', opts().animate === false ? 'still' : 'move');
+    setTimeout(() => s.box.removeAttribute('data-feed-pick'), 2600);
+    return true;
+  };
+  window.__feedSurprise = () => {
+    for (let tries = 0; tries < 12; tries++) {
+      // My feed knows stories that aren't drawn yet
+      if (window.__mine && window.__mine.reach && !window.__mine.reach(fresh)) return false;
+      run();
+      const left = shown.filter(s => s.url && fresh(s.url));
+      const all = left.filter(s => !onScreen(s.box)), some = all.length ? all : left;
+      if (some.length) return land(some[Math.floor(Math.random() * some.length)]);
+      if (!window.__mine) return false;
+    }
+    return false;
+  };
+
+  // For a small secret: the stories here, and where they stand. Only copies of them are played with
+  window.__feedTargets = () => {
+    run();
+    const tall = window.innerHeight, bar = (window.__feedBarPx || 0) / (window.devicePixelRatio || 1);
+    return shown.filter(s => s.title).slice(0, 40).map(s => {
+      const r = s.box.getBoundingClientRect(), top = Math.max(r.top, bar), low = Math.min(r.bottom, tall);
+      return { t: s.title, s: sourceOf(s) || '', at: low - top > 70 && r.width > 100 ? [r.left, top, r.width, low - top] : null };
+    });
+  };
+
+  window.__feedToolsRun = run;
+  window.__feedToolsAhead = ahead;
+  run();
+  if (!window.__feedToolsObserver) {
+    let timer;
+    const soon = () => { clearTimeout(timer); timer = setTimeout(() => window.__feedToolsRun(), 120); };
+    // While scrolling, keep adding buttons ahead of the reader instead of waiting for a stop
+    let waiting = 0;
+    const scrolling = () => {
+      if (!waiting) waiting = setTimeout(() => { waiting = 0; window.__feedToolsAhead(); }, 180);
+    };
+    window.__feedToolsObserver = new MutationObserver(() => {
+      // Unwanted stories go before they are ever drawn; the rest can wait a moment
+      if ((opts().hidden || []).length || opts().hideAds !== false || opts().small === false || opts().seen === 'hide' || gone.size) filter(news ? newsStories() : discoverStories());
+      soon();
+    });
+    window.__feedToolsObserver.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('load', soon, true);
+    window.addEventListener('scroll', scrolling, { passive: true, capture: true });
+    window.addEventListener('resize', soon, { passive: true });
+  }
+})();

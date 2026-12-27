@@ -1,0 +1,27 @@
+# Known limits
+
+[Back to the main page](../README.md)
+
+- Nobody has confirmed yet that the feed opens in Nova Launcher on a real phone.
+- Nova only connects to an app that Android leaves open to debugging. That's why signing in to Google carries a [risk](../README.md#before-you-sign-in-to-google) here.
+- There's no Update button. You install new versions by hand.
+- Google doesn't show Discover on its web page in every country or language. If it stays empty, look for "Show Discover on home page" in Google's settings (there's a button under **Tabs and swipes**), or use News, the Google app, or Browser.
+- Google gives about ten stories per load and often repeats them, so sometimes there are no new ones to add. The app also limits how often it asks.
+- Google's three-dot menu is missing on stories that were added later.
+- On Discover, **Big pictures** and **Compact list** change the height of Google's own pictures, and only where the stories below can move along. On News they change little.
+- The ad filter only knows cards that Google labels as ads in English or Japanese, or that link through Google's ad servers.
+- Some websites have no feed of their own (RSS or Atom), and then they can't be added. Reddit can't be added either.
+- Some videos only play on YouTube itself, because their owner chose that. YouTube's ads stay in its player.
+- Stories only share a card when their headlines clearly match, so you may still see some news twice. Videos, podcast episodes, and comics always keep their own cards. Discover and News stay the way Google sends them.
+- If the feed is open when the morning or night mode starts, it changes after you close it.
+- The earthquake list is news, not a warning. The app checks it every half hour at most, and small earthquakes can be missing, especially outside the US.
+- Exchange rates change about once a day, and banks and cards use their own.
+- The reading view doesn't get around paywalls or sites that refuse it.
+- My radio skips those articles too, and any in a language your phone has no voice for. If six in a row won't play, it stops.
+- My radio doesn't play YouTube videos. Its new episodes are from the last 30 days, with up to three from each show.
+- If somebody's colors come from their wallpaper, the code uses your wallpaper instead, so it won't look the same. The morning and night modes keep their own look.
+- Videos aren't saved for offline, and neither are stories from sites that ask for no copies or are for subscribers only. Android decides when the saving runs.
+- With the **Fully clear** status bar, the clock can be hard to read over a bright picture, because Android and Nova choose its color.
+- Keep a backup of your lists. In an earlier version of Feed for Nocebo, one phone lost its sites and options once, and the cause was never found. The app has kept a spare copy of the site list since then.
+- Android decides when the app may look for new videos and episodes, so an alert can come hours late.
+- The app depends on Google's page layout and on how Nova finds its companion. An update to either can break it.
