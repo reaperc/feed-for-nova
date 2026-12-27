@@ -4,7 +4,7 @@
 
 - Nobody has confirmed yet that the feed opens in Nova Launcher on a real phone.
 - Nova only connects to an app that Android leaves open to debugging. That's why signing in to Google carries a [risk](../README.md#before-you-sign-in-to-google) here.
-- There's no Update button. You install new versions by hand.
+- There's no Update button. You get new versions from the [releases page](https://github.com/reaperc/feed-for-nova/releases) and install them by hand.
 - Google doesn't show Discover on its web page in every country or language. If it stays empty, look for "Show Discover on home page" in Google's settings (there's a button under **Tabs and swipes**), or use News, the Google app, or Browser.
 - Google gives about ten stories per load and often repeats them, so sometimes there are no new ones to add. The app also limits how often it asks.
 - Google's three-dot menu is missing on stories that were added later.

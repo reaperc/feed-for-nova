@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="#where-it-stands"><b>Where it stands</b></a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a>
+  <a href="../../releases"><b>Download</b></a> &nbsp;&nbsp; <a href="#where-it-stands">Where it stands</a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a>
 </p>
 
 Swipe right on Nova's first home screen, and there used to be news. In December 2026, an update to the Google app put an end to that for many people. This app puts a feed back in the same spot, and adds one that you fill with your own websites, YouTube channels, and podcasts.
 
-It's the sister of [Feed for Nocebo](https://github.com/reaperc/feed-for-nocebo), and nearly all of the code is the same. Both are based on [Nova Rediscovery Companion](https://github.com/FrontLines/nova-rediscovery-companion) by FrontLines and contributors, who did the original work and worked out how to connect to Nova. If you want something for Nova that's ready to install today, start there.
+It's the sister of [Feed for Nocebo](https://github.com/reaperc/feed-for-nocebo), and nearly all of the code is the same. Both are based on [Nova Rediscovery Companion](https://github.com/FrontLines/nova-rediscovery-companion) by FrontLines and contributors, who did the original work and worked out how to connect to Nova. If you want something that people already use with Nova, start there.
 
 None of this is made or approved by Nova, Nocebo, or Google.
 
@@ -23,7 +23,7 @@ None of this is made or approved by Nova, Nocebo, or Google.
 
 ## Where it stands
 
-**This one is early, and there's no download yet.** The app builds and passes its tests in a simulated Android. What's missing is somebody swiping right in the real Nova Launcher and seeing the feed open. Until that has happened, all you'll find here is the code.
+**This is an early test version.** The app builds and passes its tests in a simulated Android, but nobody has confirmed yet that it opens in the real Nova Launcher. You can [download it](../../releases) and be the first. If you try it, please open an [issue](../../issues) and say how it went, also when it just works.
 
 The parts it shares with Feed for Nocebo have had more use. Its [tests page](https://github.com/reaperc/feed-for-nocebo/blob/main/docs/testing.md) says what works on a real phone over there.
 
@@ -75,13 +75,13 @@ The app warns you before it opens Google's sign-in page, though it only mentions
 
 ## Setting it up
 
-These steps are for a copy you [built yourself](docs/build.md). The names in Nova's settings can differ between versions.
+Get the APK from the [releases page](../../releases), or [build it yourself](docs/build.md). The names in Nova's settings can differ between versions.
 
 > [!IMPORTANT]
 > This app is open to debugging, because Nova won't connect to it otherwise. Read [Before you sign in to Google](#before-you-sign-in-to-google) first.
 
 1. Uninstall **Nova Google Companion**, **Nova Rediscovery Companion**, **Nova Feed Companion**, or any other feed app for Nova. They all share one app ID, because that's the only one Nova looks for. Feed for Nocebo can stay.
-2. Install the APK and open **Feed for Nova (test)**. Allow **Display over other apps**, so the feed can slide over your home screen. If Android refuses, open the app's App info page, tap the three dots, choose **Allow restricted settings**, and try again.
+2. Install the APK. If Android asks, allow your browser to install apps. Then open **Feed for Nova (test)** and allow **Display over other apps**, so the feed can slide over your home screen. If Android refuses, open the app's App info page, tap the three dots, choose **Allow restricted settings**, and try again.
 3. In Nova's settings, look for **Feed page**, turn it on, and set **Feed provider** to **Google**. Under **Home screen**, turn **Infinite scroll** off.
 4. In your phone's settings, go to Apps, open **Nova Launcher**, and tap **Force stop**. Press Home, then swipe right on the first home screen.
 

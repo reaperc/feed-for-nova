@@ -19,7 +19,7 @@ node test/story-tools-check.js
 
 `test/FeedTest.java` holds the Android tests, written for JUnit 4 and Robolectric. [`test/nova`](../test/nova/README.md) turns them into the ones for Nova. There's no script for running them yet.
 
-Android won't install your build over one that was signed with another key. Uninstall that one first.
+Android won't install your build over one that was signed with another key, like the one from the releases page. Uninstall that one first.
 
 ## How it connects to Nova
 
