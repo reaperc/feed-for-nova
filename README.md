@@ -13,6 +13,9 @@
   <a href="../../releases"><b>Download</b></a> &nbsp;&nbsp; <a href="#where-it-stands">Where it stands</a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a>
 </p>
 
+> [!IMPORTANT]
+> **Uninstall any other Nova feed app before you install this one,** like Nova Google Companion or Nova Rediscovery Companion. They all share one app ID, so Android says "App not installed" if one is still there. An older Feed for Nova can stay.
+
 Swipe right on Nova's first home screen, and there used to be news. In December 2026, an update to the Google app put an end to that for many people. This app puts a feed back in the same spot, and adds one that you fill with your own websites, YouTube channels, and podcasts.
 
 It's the sister of [Feed for Nocebo](https://github.com/reaperc/feed-for-nocebo), and nearly all of the code is the same. Both are based on [Nova Rediscovery Companion](https://github.com/FrontLines/nova-rediscovery-companion) by FrontLines and contributors, who did the original work and worked out how to connect to Nova. If you want something that people already use with Nova, start there.
