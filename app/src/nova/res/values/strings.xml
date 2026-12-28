@@ -5,7 +5,7 @@
     <string name="setup_subtitle">Brings the news feed back to Nova Launcher. Swipe right on your first home screen to open it.</string>
     <string name="setup_footer_hint">This is an unofficial test version, based on the open source Nova Rediscovery Companion. Nova and Google have no part in it.</string>
     <string name="step_google_title">Google account (optional)</string>
-    <string name="step_google_ok">You\'re signed in. Keep USB debugging off, because a computer could copy your sign-in from this version.</string>
+    <string name="step_google_ok">You\'re signed in. Keep USB and wireless debugging off, and don\'t give apps access through Shizuku. Both could be used to copy your sign-in from this version.</string>
     <string name="step_google_needed">You don\'t have to sign in. Only Discover and personal stories need it, and there\'s a risk to read about first.</string>
     <string name="step_launcher_title">Nova Launcher</string>
     <string name="step_launcher_waiting">Not connected yet. In Nova Settings, look for Feed page, turn it on, and set Feed provider to Google. Under Home screen, turn Infinite scroll off. Then force stop Nova once.</string>
@@ -16,6 +16,6 @@
     <string name="alerts_not_allowed">Notifications are turned off for this app. Turn them on for Feed for Nova in Android\'s settings, then tap the alert again.</string>
     <string name="licenses_words">Feed for Nova is based on Nova Rediscovery Companion, which is shared under the MIT license below. It\'s an unofficial app. Nova and Google have no part in it.</string>
     <string name="style_message">My style for Feed for Nova: %1$s\nTo use it, open the app, go to Look, and tap Use a style code.</string>
-    <string name="about">Test 2 for Nova, made from version %1$d</string>
+    <string name="about">Test 4 for Nova, made from version %1$d</string>
     <string name="update_none_here">This is a test version, so it doesn\'t look for updates.</string>
 </resources>

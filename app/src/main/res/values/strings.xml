@@ -304,6 +304,8 @@
     <string name="reader_gone">This article is no longer online.</string>
     <string name="reader_no_answer">Couldn\'t reach the site. Check your connection, or tap Open page.</string>
     <string name="reader_short">The reading view couldn\'t find an article here. Tap Open page to see it on the site.</string>
+    <string name="reader_no_address">Google News didn\'t say in time where this article is. Try again, or tap Open page to read it on the site.</string>
+    <string name="reader_fault">Something went wrong in the reading view. Tap Open page to read this on the site.</string>
     <string name="reader_close">Back</string>
     <string name="reader_close_says">Back to the feed</string>
     <string name="reader_smaller">A−</string>
@@ -706,9 +708,9 @@
     <string name="style_back_says">The one from before you used a code</string>
     <string name="style_back_done">Your last style is back</string>
     <string name="find_code">code share theme colors paste copy import export friend</string>
-    <!-- Only shown where Android opens the app to USB debugging, like in the Nova version -->
+    <!-- Only shown where Android opens the app to debugging, like in the Nova version -->
     <string name="sign_in_warning_title">Before you sign in to Google</string>
-    <string name="sign_in_warning">Android leaves this version of the app open to USB debugging, because the launcher won\'t connect to it otherwise.\n\nWith your phone unlocked and USB debugging on, someone with a computer could copy this app\'s data. That includes your Google sign-in, which could let them into your account.\n\nYou don\'t have to sign in. Only Discover and personal stories need it, and everything else works without it. If you do sign in, keep USB debugging off.</string>
+    <string name="sign_in_warning">Android leaves this version of the app open to debugging, because the launcher won\'t connect to it otherwise.\n\nWith USB or wireless debugging on, a computer that your phone trusts could copy this app\'s data. So could an app that you give access through Shizuku. The data includes your Google sign-in, which could let someone into your account.\n\nYou don\'t have to sign in. Only Discover and personal stories need it, and everything else works without it. If you do sign in, keep USB and wireless debugging off, and don\'t give apps access through Shizuku.</string>
     <string name="sign_in_anyway">Sign in anyway</string>
     <string name="sign_in_not">Not now</string>
     <string name="update_none_here">This version doesn\'t look for updates.</string>

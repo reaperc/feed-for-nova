@@ -65,7 +65,7 @@ You don't have to sign in. Only Discover and personal stories need it, and every
 
 That data is your sites, your notes, and your saved stories. If you're signed in, it's also your Google sign-in, which could let somebody into your account. With debugging off and no Shizuku, nobody gets in this way.
 
-The app warns you before it opens Google's sign-in page, though it only mentions USB debugging and a computer so far. If you sign in anyway, keep all three off.
+The app warns you about this before it opens Google's sign-in page. If you sign in anyway, keep USB debugging, wireless debugging, and Shizuku off.
 
 **You're also trusting this app with your sign-in.** You type your password on Google's own page, but that page opens inside this app. The app doesn't read your password. Still, any app that shows a web page this way could, so have a look at the code or build it yourself.
 
