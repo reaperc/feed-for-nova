@@ -40,6 +40,7 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 
 - **Four tabs.** Discover, Google News, *My feed*, and Read later.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
+- **A reading view** that shows just the article, in your own feed style. It keeps your place, and you can open pictures full screen.
 - **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like.
 - **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
 - **Something to read offline,** saved while you're on Wi-Fi.
@@ -84,7 +85,7 @@ Get the APK from the [releases page](../../releases), or [build it yourself](doc
 > This app is open to debugging, because Nova won't connect to it otherwise. Read [Before you sign in to Google](#before-you-sign-in-to-google) first.
 
 1. Uninstall **Nova Google Companion**, **Nova Rediscovery Companion**, **Nova Feed Companion**, or any other feed app for Nova. They all share one app ID, because that's the only one Nova looks for. Feed for Nocebo can stay.
-2. Install the APK. If Android asks, allow your browser to install apps. Then open **Feed for Nova (test)** and allow **Display over other apps**, so the feed can slide over your home screen. If Android refuses, open the app's App info page, tap the three dots, choose **Allow restricted settings**, and try again.
+2. Install the APK. If Android asks, allow your browser to install apps. Then open **Feed for Nova** and allow **Display over other apps**, so the feed can slide over your home screen. If Android refuses, open the app's App info page, tap the three dots, choose **Allow restricted settings**, and try again.
 3. In Nova's settings, look for **Feed page**, turn it on, and set **Feed provider** to **Google**. Under **Home screen**, turn **Infinite scroll** off.
 4. In your phone's settings, go to Apps, open **Nova Launcher**, and tap **Force stop**. Press Home, then swipe right on the first home screen.
 
