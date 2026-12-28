@@ -23,9 +23,9 @@ None of this is made or approved by Nova, Nocebo, or Google.
 
 ## Where it stands
 
-**This is an early test version.** The app builds and passes its tests in a simulated Android, but nobody has confirmed yet that it opens in the real Nova Launcher. You can [download it](../../releases) and be the first. If you try it, please open an [issue](../../issues) and say how it went, also when it just works.
+**It works in Nova Launcher.** That's been checked on one phone so far, so this is still an early version. You can [download it](../../releases) and try it on yours. Please open an [issue](../../issues) and say how it went, with your phone and Nova version, also when it just works.
 
-The parts it shares with Feed for Nocebo have had more use. Its [tests page](https://github.com/reaperc/feed-for-nocebo/blob/main/docs/testing.md) says what works on a real phone over there.
+The parts it shares with Feed for Nocebo have had more use there. Its [tests page](https://github.com/reaperc/feed-for-nocebo/blob/main/docs/testing.md) says what works on a real phone.
 
 <br>
 

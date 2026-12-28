@@ -2,7 +2,7 @@
 
 [Back to the main page](../README.md)
 
-- Nobody has confirmed yet that the feed opens in Nova Launcher on a real phone.
+- It's only been checked in Nova Launcher on one phone so far. Other phones and Nova versions may behave differently.
 - Nova only connects to an app that Android leaves open to debugging. That's why signing in to Google carries a [risk](../README.md#before-you-sign-in-to-google) here.
 - There's no Update button. You get new versions from the [releases page](https://github.com/reaperc/feed-for-nova/releases) and install them by hand.
 - Google doesn't show Discover on its web page in every country or language. If it stays empty, look for "Show Discover on home page" in Google's settings (there's a button under **Tabs and swipes**), or use News, the Google app, or Browser.
