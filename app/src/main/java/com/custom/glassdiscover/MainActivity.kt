@@ -380,6 +380,7 @@ class MainActivity : Activity() {
             "look" -> settings.open(Page.LOOK)
             "modes" -> settings.open(Page.MODES)
             "widgets" -> settings.open(Page.WIDGETS)
+            "home_widget" -> settings.open(Page.WIDGETS, requireViewById(R.id.row_home_add))
             "videos" -> settings.open(Page.MEDIA)
             "about" -> settings.open(Page.ABOUT)
             "signin" -> { settings.open(Page.SETUP); askToSignIn() }
@@ -525,7 +526,7 @@ class MainActivity : Activity() {
     private val onUpdater: () -> Unit = { showUpdate(); askAndroid() }
 
     private fun checkByHand() {
-        if (checking || !Launcher.HAS_RELEASES) return
+        if (checking) return
         checking = true
         checked = 0
         Updater.say(0)
@@ -594,7 +595,6 @@ class MainActivity : Activity() {
         val at = Updates.askedAt(this)
         requireViewById<TextView>(R.id.text_about_version).text = getString(R.string.about, Updates.name())
         requireViewById<TextView>(R.id.text_update_state).text = when {
-            !Launcher.HAS_RELEASES -> getString(R.string.update_none_here)
             checking -> getString(R.string.update_checking)
             step == Updater.Step.LOADING -> getString(R.string.update_loading, Updater.percent)
             step == Updater.Step.LOOKING -> getString(R.string.update_looking)
@@ -623,7 +623,7 @@ class MainActivity : Activity() {
             SetupColors.pill(this, look, selected = main)
             setTextColor(if (main) look.onAccent else look.ink)
         }
-        requireViewById<View>(R.id.btn_update_check).visibility = if (busy || checking || !Launcher.HAS_RELEASES) View.GONE else View.VISIBLE
+        requireViewById<View>(R.id.btn_update_check).visibility = if (busy || checking) View.GONE else View.VISIBLE
     }
 
     private fun reportProblem() {
@@ -789,6 +789,7 @@ class MainActivity : Activity() {
             Special.HIDDEN_WORDS -> editHidden()
             Special.TAB_ORDER -> arrangeTabs()
             Special.WIDGET_ORDER -> arrangeWidgets()
+            Special.HOME_ADD -> addHomeWidget()
             Special.PREVIEW -> openWebPanel(WebPage.FEED)
             Special.DIAGNOSTICS -> {
                 (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
@@ -1129,9 +1130,16 @@ class MainActivity : Activity() {
         lookChanged()
     }
 
+    /** Android asks where it should go. Some launchers leave that to the person. */
+    private fun addHomeWidget() {
+        val widgets = android.appwidget.AppWidgetManager.getInstance(this)
+        if (widgets?.isRequestPinAppWidgetSupported == true && runCatching { widgets.requestPinAppWidget(android.content.ComponentName(this, com.custom.glassdiscover.home.HomeWidget::class.java), null, null) }.getOrDefault(false)) return
+        AlertDialog.Builder(this, dialogTheme()).setTitle(R.string.home_add).setMessage(getString(R.string.home_add_how, getString(R.string.app_name))).setPositiveButton(android.R.string.ok, null).show()
+    }
+
     private fun optionChanged(option: FeedOptions.Option) {
         if (option === FeedOptions.ALERTS) Alerts.schedule(this)
-        if (option === FeedOptions.W_CALENDAR && FeedOptions.isOn(this, option) && !com.custom.glassdiscover.mine.Agenda.allowed(this)) askForCalendar()
+        if ((option === FeedOptions.W_CALENDAR && FeedOptions.isOn(this, option) || option === FeedOptions.BRIEF_CALENDAR) && !com.custom.glassdiscover.mine.Agenda.allowed(this)) askForCalendar()
         if (option in Plan.MODES) {
             Modes.again(this)
             return lookChanged()

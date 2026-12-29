@@ -4,7 +4,6 @@
 
 - It's only been checked in Nova Launcher on one phone so far. Other phones and Nova versions may behave differently.
 - Nova only connects to an app that Android leaves open to debugging. That's why signing in to Google carries a [risk](../README.md#before-you-sign-in-to-google) here.
-- There's no Update button. You get new versions from the [releases page](https://github.com/reaperc/feed-for-nova/releases) and install them by hand.
 - Google doesn't show Discover on its web page in every country or language. If it stays empty, look for "Show Discover on home page" in Google's settings (there's a button under **Tabs and swipes**), or use News, the Google app, or Browser.
 - Google gives about ten stories per load and often repeats them, so sometimes there are no new ones to add. The app also limits how often it asks.
 - Google's three-dot menu is missing on stories that were added later.
@@ -18,6 +17,9 @@
 - Exchange rates change about once a day, and banks and cards use their own.
 - The reading view doesn't get around paywalls or sites that refuse it.
 - My radio skips those articles too, and any in a language your phone has no voice for. If six in a row won't play, it stops.
+- The briefing speaks English, so it skips headlines in other alphabets. It also skips videos, episodes, and comics.
+- On mobile data, the home screen widget looks for new stories every three hours at most, and loads no new pictures. Android can also make it wait.
+- *My feed* stories only join Discover below what's on your screen, so the first few may be all Google's.
 - My radio doesn't play YouTube videos. Its new episodes are from the last 30 days, with up to three from each show.
 - If somebody's colors come from their wallpaper, the code uses your wallpaper instead, so it won't look the same. The morning and night modes keep their own look.
 - Videos aren't saved for offline, and neither are stories from sites that ask for no copies or are for subscribers only. Android decides when the saving runs.

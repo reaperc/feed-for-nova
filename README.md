@@ -40,7 +40,10 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 
 - **Four tabs.** Discover, Google News, *My feed*, and Read later.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
-- **A reading view** that shows just the article, in your own feed style. It keeps your place, and you can open pictures full screen.
+- **One mixed feed.** Discover gets a *My feed* story after every five of its own. You can change how often, or turn it off.
+- **A reading view** that shows just the article, in your own feed style. It keeps your place, opens pictures full screen, and lights up the part it's reading when it reads a story to you.
+- **A briefing.** One tap reads you the weather, your calendar, and the top headlines from your own sites.
+- **Your stories on the home screen,** in a widget that wears your feed style or lets your wallpaper show.
 - **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like.
 - **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
 - **Something to read offline,** saved while you're on Wi-Fi.
@@ -90,6 +93,14 @@ Get the APK from the [releases page](../../releases), or [build it yourself](doc
 4. In your phone's settings, go to Apps, open **Nova Launcher**, and tap **Force stop**. Press Home, then swipe right on the first home screen.
 
 Coming from Feed for Nocebo? Save a backup there, and restore it here. Your sites, widgets, and look come along.
+
+### Updating
+
+The app checks GitHub once a day and tells you when there's a new version. Tap **Update**, and it downloads the new version and opens Android's installer. Nothing gets installed until you say so.
+
+If your version doesn't have the **Update** button yet, download the newest APK and install it over the one you have. Either way, your settings stay.
+
+### If it doesn't work
 
 **If the feed doesn't open,** restart your phone and try once more. On a Samsung, also set the app's battery use to **Unrestricted**. Then please open an [issue](../../issues) and say which phone and which Nova version you have. **Copy diagnostics** in the app's settings gives you the technical details to paste in, without your account or your lists.
 

@@ -2,7 +2,7 @@
 
 [Back to the main page](../README.md)
 
-The code here is at the same level as Feed for Nocebo 4.0, and it builds both apps. Everything they share is in `app/src/main`. What's different for Nova is in `app/src/nova`, and those files take the place of the ones with the same name.
+The code here is at the same level as Feed for Nocebo 4.1, and it builds both apps. Everything they share is in `app/src/main`. What's different for Nova is in `app/src/nova`, and those files take the place of the ones with the same name.
 
 There is no Gradle project. `build.sh` builds the APK with Ubuntu's Android tools and the Kotlin compiler, and the top of the file lists what it needs. Put `LAUNCHER=nova` in front to get the Nova app:
 
@@ -33,5 +33,5 @@ This comes from the source and notes of [Nova Rediscovery Companion](https://git
 
 - It only accepts Nova Launcher, and refuses every other app.
 - It's open to debugging, so it warns you before you sign in to Google. Web debugging and Android's own app backup stay off.
-- It doesn't look for updates, and it doesn't ask for the permission to install apps.
+- It looks for new versions among its own releases, not Feed for Nocebo's.
 - It has its own name and icon. Backups and style codes work in both.

@@ -13,7 +13,9 @@ object Launcher {
     const val ORIGIN = "https://com.teslacoilsw.launcherclientproxy/"
 
     const val HAS_BRIDGE = false
-    const val HAS_RELEASES = false
+    const val LATEST = "https://api.github.com/repositories/1514378788/releases/latest"
+    const val HOME = "https://github.com/reaperc/feed-for-nova"
+    fun fileOf(version: Int, name: String) = "feed-for-nova-$name.apk"
     /** Nova doesn't connect to an app without android:debuggable, so the manifest has it. */
     const val OPEN_TO_DEBUGGING = true
 }

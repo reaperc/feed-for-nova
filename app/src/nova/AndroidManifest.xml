@@ -3,8 +3,8 @@
      GoogleOverlayProxyService below, and only connects while android:debuggable is on. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.teslacoilsw.launcherclientproxy"
-    android:versionCode="40"
-    android:versionName="1.0">
+    android:versionCode="41"
+    android:versionName="1.1">
 
     <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34" />
 
@@ -19,6 +19,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Only asked for when the person turns on the calendar widget. Events are read and never sent anywhere -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+
+    <!-- Only asked for when the person taps Update, to hand this app's own new version to Android's installer -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <queries>
         <package android:name="com.teslacoilsw.launcher" />
@@ -94,5 +97,38 @@
             android:name="com.custom.glassdiscover.mine.Offline$Save"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- A story that was tapped on the home screen widget -->
+        <activity
+            android:name="com.custom.glassdiscover.home.StoryActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode|density|fontScale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Doorway" />
+
+        <!-- Stories of My feed on the home screen. Android itself is the only one that calls it -->
+        <receiver
+            android:name="com.custom.glassdiscover.home.HomeWidget"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/home_widget" />
+        </receiver>
+
+        <service
+            android:name="com.custom.glassdiscover.home.HomeWidget$Look"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Hears from Android's installer how an update went -->
+        <receiver
+            android:name="com.custom.glassdiscover.web.Updater$Done"
+            android:exported="false" />
     </application>
 </manifest>

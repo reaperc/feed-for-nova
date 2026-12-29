@@ -20,8 +20,11 @@ object Launcher {
 
     /** Nocebo gets the overlay through a bridge. Other launchers take it right from the service. */
     const val HAS_BRIDGE = true
-    /** Whether this app has releases of its own on GitHub, to look for newer ones and to report problems. */
-    const val HAS_RELEASES = true
+    /** This app's own releases on GitHub. The repository goes by its number, so that it is still found under another name. */
+    const val LATEST = "https://api.github.com/repositories/1510766613/releases/latest"
+    const val HOME = "https://github.com/reaperc/feed-for-nocebo"
+    /** What a release's app file is called, for its number or for its name like 4.1. */
+    fun fileOf(version: Int, name: String) = "feed-for-nocebo-unofficial-$version.apk"
     /** Whether Android lets a computer with USB debugging into this app's data. Then a sign-in needs a warning first. */
     const val OPEN_TO_DEBUGGING = false
 }

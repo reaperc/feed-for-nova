@@ -15,9 +15,6 @@ import java.util.concurrent.Executors
  * the phone. By itself it only shows a notice: fetching and installing is [Updater]'s, and starts with a tap.
  */
 object Updates {
-    /** The app's repository, by its number, so that it is still found under another name. */
-    private const val LATEST = "https://api.github.com/repositories/1510766613/releases/latest"
-    private const val HOME = "https://github.com/reaperc/feed-for-nocebo"
     private const val DAY_MS = 86_400_000L
     private const val NEXT = "update_next"
     private const val ASKED = "update_asked"
@@ -42,7 +39,7 @@ object Updates {
     /** Calls [then] on another thread, and only when it asked and there was an answer. */
     fun check(context: Context, then: () -> Unit = {}) {
         val app = context.applicationContext ?: context
-        if (!Launcher.HAS_RELEASES || !FeedOptions.isOn(app, FeedOptions.UPDATES)) return
+        if (!FeedOptions.isOn(app, FeedOptions.UPDATES)) return
         val prefs = ThemePreferences.prefs(app)
         val now = Now.ms()
         val next = prefs.getLong(NEXT, 0)
@@ -59,9 +56,8 @@ object Updates {
     }
 
     private fun ask(app: Context): Answer {
-        if (!Launcher.HAS_RELEASES) return Answer.CURRENT
         if (app.getSystemService(ConnectivityManager::class.java)?.activeNetwork == null) return Answer.NO_CONNECTION
-        val answer = runCatching { Net.get(LATEST) }.getOrNull() ?: return Answer.NO_ANSWER
+        val answer = runCatching { Net.get(Launcher.LATEST) }.getOrNull() ?: return Answer.NO_ANSWER
         if (answer.code != 200) return Answer.NO_ANSWER
         return runCatching { read(app, JSONObject(String(answer.body, Charsets.UTF_8))) }.getOrDefault(Answer.ODD)
     }
@@ -87,12 +83,12 @@ object Updates {
             val link = it.optString("browser_download_url")
             link.startsWith(place) && FILES.matches(link) && it.optLong("size") in 1..MOST && it.optString("state", "uploaded") == "uploaded"
         }
-        return apps.firstOrNull { it.optString("name") == "feed-for-nocebo-unofficial-$version.apk" } ?: apps.singleOrNull()
+        return apps.firstOrNull { it.optString("name") == Launcher.fileOf(version, name(version)) } ?: apps.singleOrNull()
     }
 
     private fun sum(file: JSONObject): String? = SUMS.matchEntire(file.optString("digest"))?.groupValues?.get(1)
 
-    /** 17 from "V17", "v17", "17" or "1.0.3-unofficial.17", and 41 from "V41" or "V4.1". Versions before 4.0 only know the first kind. */
+    /** 17 from "V17", "v17", "17" or "1.0.3-unofficial.17", and 41 from "V41" or "V4.1", or from "V1.1" in an app that counts from 1.0. Versions before 4.0 only know the first kind. */
     fun number(tag: String): Int? =
         Regex("^[vV]?(\\d{1,4})\\.(\\d)$").find(tag.trim())?.let { it.groupValues[1].toInt() * 10 + it.groupValues[2].toInt() + BuildConfig.NAMED_FROM }?.takeIf { it >= 40 } ?: (Regex("unofficial[.-](\\d{1,6})$").find(tag) ?: Regex("^[vV]?(\\d{1,6})$").find(tag.trim()))?.groupValues?.get(1)?.toIntOrNull()
 
@@ -102,7 +98,6 @@ object Updates {
 
     /** The newer version as far as the app knows, whether or not it may give notice of it. */
     fun known(context: Context): Newer? {
-        if (!Launcher.HAS_RELEASES) return null
         val prefs = ThemePreferences.prefs(context)
         val version = prefs.getInt(FOUND, 0)
         val page = prefs.getString(PAGE, null) ?: return null
@@ -120,7 +115,6 @@ object Updates {
 
     /** True once, the first time that the feed opens after an update. */
     fun justUpdated(context: Context): Boolean {
-        if (!Launcher.HAS_RELEASES) return false
         val prefs = ThemePreferences.prefs(context)
         val had = prefs.getInt(HAD, 0)
         if (had == BuildConfig.VERSION_CODE) return false
@@ -132,9 +126,9 @@ object Updates {
     fun askedAt(context: Context): Long = ThemePreferences.prefs(context).getLong(ASKED, 0)
 
     /** The project's page, where GitHub last said it is. */
-    fun home(context: Context): String = ThemePreferences.prefs(context).getString(PAGE, null)?.takeIf { PAGES.matches(it) }?.substringBefore("/releases/tag/") ?: HOME
+    fun home(context: Context): String = ThemePreferences.prefs(context).getString(PAGE, null)?.takeIf { PAGES.matches(it) }?.substringBefore("/releases/tag/") ?: Launcher.HOME
 
-    fun forDiagnostics(context: Context): String = if (!Launcher.HAS_RELEASES) "this version doesn't look" else ThemePreferences.prefs(context).getInt(FOUND, 0).let { if (it == 0) "not known yet" else "version ${name(it)} ($it)" } +
+    fun forDiagnostics(context: Context): String = ThemePreferences.prefs(context).getInt(FOUND, 0).let { if (it == 0) "not known yet" else "version ${name(it)} ($it)" } +
         (if (known(context)?.let { it.file == null } == true) ", without an app file" else "") + (if (FeedOptions.isOn(context, FeedOptions.UPDATES)) "" else ", the notice is off") +
         "; last update: ${ThemePreferences.prefs(context).getString(Updater.LOG, null) ?: "none"}"
 }
