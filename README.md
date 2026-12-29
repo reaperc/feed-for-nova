@@ -42,9 +42,11 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
 - **One mixed feed.** Discover gets a *My feed* story after every five of its own. You can change how often, or turn it off.
 - **A reading view** that shows just the article, in your own feed style. It keeps your place, opens pictures full screen, and lights up the part it's reading when it reads a story to you.
+- **Look up a word, or keep a line.** Hold a word in the reading view to see what it means. Mark the lines you like, and find them all in Read later.
+- **Search** that also finds words inside your saved stories and your highlights.
 - **A briefing.** One tap reads you the weather, your calendar, and the top headlines from your own sites.
 - **Your stories on the home screen,** in a widget that wears your feed style or lets your wallpaper show.
-- **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like.
+- **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like. Tap **Play next** on a story, and it goes first.
 - **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
 - **Something to read offline,** saved while you're on Wi-Fi.
 - **No tracking,** and no server of its own. Stories that Google marks as ads are hidden, unless you turn that off.
