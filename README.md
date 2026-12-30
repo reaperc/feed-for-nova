@@ -14,7 +14,10 @@
 </p>
 
 > [!IMPORTANT]
-> **Uninstall any other Nova feed app before you install this one,** like Nova Google Companion or Nova Rediscovery Companion. They all share one app ID, so Android says "App not installed" if one is still there. An older Feed for Nova can stay.
+> **Uninstall any other Nova feed app before you install this one,** like Nova Google Companion or Nova Rediscovery Companion. They all share one app ID, so Android says "App not installed" if one is still there. If you have an older Feed for Nova, see the next box first.
+
+> [!IMPORTANT]
+> **Coming from 1.2 or older?** Version 1.3 needs a one-time reinstall. Save a backup in the app first, then [follow these six steps](#coming-from-12-or-older). Your sites, saved stories, and settings come back.
 
 Swipe right on Nova's first home screen, and there used to be news. In December 2026, an update to the Google app put an end to that for many people. This app puts a feed back in the same spot, and adds one that you fill with your own websites, YouTube channels, and podcasts.
 
@@ -41,6 +44,7 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 - **Four tabs.** Discover, Google News, *My feed*, and Read later.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
 - **One mixed feed.** Discover gets a *My feed* story after every five of its own. You can change how often, or turn it off.
+- **Block a source** you're tired of, even before it shows up. Its stories disappear from every tab, and one tap brings them back.
 - **A reading view** that shows just the article, in your own feed style. It keeps your place, opens pictures full screen, and lights up the part it's reading when it reads a story to you.
 - **Look up a word, or keep a line.** Hold a word in the reading view to see what it means. Mark the lines you like, and find them all in Read later.
 - **Search** that also finds words inside your saved stories and your highlights.
@@ -55,7 +59,7 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
   <img src="docs/pictures/shapes.svg" width="100%" alt="One sample feed that changes through seven feed styles: Cards, Outlined, Bubbles, Glass, Big pictures, Compact list, and Divider lines.">
 </p>
 
-It starts out in AMOLED black. From there you have 26 color styles and seven feed styles, and you can share your look as a short code. Codes work in both apps, so a friend on Nocebo can use yours.
+It starts out in AMOLED black. From there you have 26 color styles, seven feed styles, square, soft, or round corners, and text from 60% to 150%, and you can share your look as a short code. Codes work in both apps, so a friend on Nocebo can use yours.
 
 The [Feed for Nocebo page](https://github.com/reaperc/feed-for-nocebo#readme) has the full tour.
 
@@ -110,7 +114,27 @@ Coming from Feed for Nocebo? Save a backup there, and restore it here. Your site
 
 The app checks GitHub once a day and tells you when there's a new version. Tap **Update**, and it downloads the new version and opens Android's installer. Nothing gets installed until you say so.
 
-If your version doesn't have the **Update** button yet, download the newest APK and install it over the one you have. Either way, your settings stay.
+Your settings stay.
+
+### Coming from 1.2 or older
+
+Version 1.3 is signed with a new key, and Android won't install it over an older version. So you need to reinstall the app once. After that, updates work the way they always have.
+
+1. In the app's settings, open **Backup and help** and tap **Save to a file**. Pick a place like Downloads or Google Drive.
+2. **Check that the file is there.** Uninstalling deletes everything in the app.
+3. Uninstall the old Feed for Nova.
+4. Download the new version from [Releases](../../releases/latest) and install it.
+5. Open it, allow **Display over other apps**, and force stop **Nova Launcher** once. If that gives you trouble, steps 2 to 4 [above](#setting-it-up) say more.
+6. In the app's settings, open **Backup and help**, tap **Restore from a file**, and pick your backup.
+
+Your sites, saved stories, highlights, notes, widgets, colors, and settings all come back. A few things don't, so you'll need to:
+
+- sign in to Google again, if you did before
+- turn on alerts for your channels and podcasts again
+- allow the calendar again, if you use it
+- add the home screen widget again, and fill your Play next list
+
+Then save a new backup, so the app can keep it up to date.
 
 ### If it doesn't work
 
