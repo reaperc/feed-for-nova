@@ -44,15 +44,19 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 - **Four tabs.** Discover, Google News, *My feed*, and Read later.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
 - **One mixed feed.** Discover gets a *My feed* story after every five of its own. You can change how often, or turn it off.
+- **Open stories your way,** in a small window over the feed, in your full browser, or in the reading view. You can pick for each website.
+- **A three-dot menu on every Discover story,** also when Google didn't give it one, to open, save, share, or hide it.
 - **Block a source** you're tired of, even before it shows up. Its stories disappear from every tab, and one tap brings them back. Or give it a break for a day or a week, and it comes back by itself.
 - **A reading view** that shows just the article, in your own feed style. It keeps your place, opens pictures full screen, and lights up the part it's reading when it reads a story to you.
+- **Translate a story** that's in another language. Your phone does it by itself, so the story never leaves it. The app downloads each language once, and asks first.
 - **Look up a word, or keep a line.** Hold a word in the reading view to see what it means. Mark the lines you like, and find them all in Read later.
+- **Folders** for the stories you save.
 - **Search** that also finds words inside your saved stories and your highlights.
 - **A briefing.** One tap reads you the weather, your calendar, and the top headlines from your own sites.
 - **Your stories on the home screen,** in a widget that wears your feed style or lets your wallpaper show.
 - **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like. Tap **Play next** on a story, and it goes first. Videos have the button too, and those play one after the other in the feed.
 - **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
-- **Alerts,** if you want them, when a website, topic, channel, or podcast has something new. You turn them on one by one.
+- **Alerts,** if you want them, when a website, topic, channel, or podcast has something new. You turn them on one by one. With quiet hours on, nothing buzzes at night, and you get one summary in the morning.
 - **Something to read offline,** saved while you're on Wi-Fi.
 - **No tracking,** and no server of its own. Stories that Google marks as ads are hidden, unless you turn that off.
 
@@ -152,6 +156,6 @@ Then save a new backup, so the app can keep it up to date.
 
 ## License
 
-The app is under the MIT license. [LICENSE](LICENSE) has the original project's copyright notice next to this one's. The app also contains the Kotlin standard library, which has its own license. [THIRD_PARTY.md](THIRD_PARTY.md) has the details, along with the services the app gets its data from.
+The app is under the MIT license. [LICENSE](LICENSE) has the original project's copyright notice next to this one's. The app also contains the Kotlin standard library and the Bergamot translator, which have their own licenses. [THIRD_PARTY.md](THIRD_PARTY.md) has the details, along with the services the app gets its data from.
 
-Nova, Nocebo, Google, Discover, Google News, YouTube, Chrome, Android, and the other names on this page belong to their owners. They're only here to say what the app works with.
+Nova, Nocebo, Google, Discover, Google News, YouTube, Chrome, Android, Mozilla, Firefox, and the other names on this page belong to their owners. They're only here to say what the app works with.
