@@ -41,7 +41,7 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
   <img src="docs/pictures/feed.svg" width="100%" alt="Two sample screens. Left: My feed with snow, a video, and a podcast. Right: an article in the reading view, read aloud.">
 </p>
 
-- **Four tabs.** Discover, Google News, *My feed*, and Read later.
+- **Four tabs.** Discover, Google News, *My feed*, and Read later. Hide the ones you don't use, as long as one stays.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
 - **A feed that learns what you like.** Turn on **Learn my interests**, and names that keep coming back in what you read become topics on *My feed*, and in Discover too. You can keep or remove each one. The learning happens on your phone.
 - **Save or follow from any app.** Share a story from the Google app or your browser to save it for later, or to follow its website or topic.
@@ -60,7 +60,9 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 - **A briefing.** One tap reads you the weather, your calendar, and the top headlines from your own sites.
 - **Your stories on the home screen,** in a widget that wears your feed style or lets your wallpaper show.
 - **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like. Tap **Play next** on a story, and it goes first. Videos have the button too, and those play one after the other in the feed.
-- **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, soccer scores, and more. Hold one to move it.
+- **Scores for your teams.** Soccer, the NBA, college basketball, tennis, and cricket are live. The NFL, the NHL, MLB, college football, the PWHL, and Formula 1 are updated about once an hour. Follow a team, and you can get a notification with the final score. The live scores are powered by [SportScore](https://sportscore.com/).
+- **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
+- **A quick start** when you're new. It helps you pick your tabs, a few sites, and a look, and then four short tips show you around.
 - **Alerts,** if you want them, when a website, topic, channel, or podcast has something new. You turn them on one by one. With quiet hours on, nothing buzzes at night, and you get one summary in the morning.
 - **Something to read offline,** saved while you're on Wi-Fi.
 - **No tracking,** and no server of its own. Stories that Google marks as ads are hidden, unless you turn that off.
@@ -147,6 +149,8 @@ Your sites, saved stories, highlights, notes, widgets, colors, and settings all 
 Then save a new backup, so the app can keep it up to date.
 
 ### If it doesn't work
+
+**If Discover has a Sign in button,** you aren't signed in inside this app, or your sign-in has expired. Signing in through Nova itself doesn't carry over.
 
 **If the feed doesn't open,** restart your phone and try once more. On a Samsung, also set the app's battery use to **Unrestricted**. Then please open an [issue](../../issues) and say which phone and which Nova version you have. **Copy diagnostics** in the app's settings gives you the technical details to paste in, without your account or your lists.
 
