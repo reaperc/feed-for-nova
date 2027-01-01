@@ -43,19 +43,24 @@ The parts it shares with Feed for Nocebo have had more use there. Its [tests pag
 
 - **Four tabs.** Discover, Google News, *My feed*, and Read later.
 - ***My feed* is yours.** Add up to 100 websites, YouTube channels, podcasts, and topics. When several sites cover the same news, you see it once.
+- **A feed that learns what you like.** Turn on **Learn my interests**, and names that keep coming back in what you read become topics on *My feed*, and in Discover too. You can keep or remove each one. The learning happens on your phone.
+- **Save or follow from any app.** Share a story from the Google app or your browser to save it for later, or to follow its website or topic.
+- **Feed profiles,** like one for work and one for the weekend, each with its own sites, tabs, and colors.
+- **A line where you stopped last time,** so you know when you're all caught up.
 - **One mixed feed.** Discover gets a *My feed* story after every five of its own. You can change how often, or turn it off.
 - **Open stories your way,** in a small window over the feed, in your full browser, or in the reading view. You can pick for each website.
 - **A three-dot menu on every Discover story,** also when Google didn't give it one, to open, save, share, or hide it.
 - **Block a source** you're tired of, even before it shows up. Its stories disappear from every tab, and one tap brings them back. Or give it a break for a day or a week, and it comes back by itself.
 - **A reading view** that shows just the article, in your own feed style. It keeps your place, opens pictures full screen, and lights up the part it's reading when it reads a story to you.
+- **A lock on stories for subscribers,** so you know before you tap. They open in your browser, or you can hide them.
 - **Translate a story** that's in another language. Your phone does it by itself, so the story never leaves it. The app downloads each language once, and asks first.
-- **Look up a word, or keep a line.** Hold a word in the reading view to see what it means. Mark the lines you like, and find them all in Read later.
-- **Folders** for the stories you save.
+- **Look up a word, or keep a line.** Hold a word in the reading view to see what it means. Mark the lines you like, and find them all in Read later. You can save them as one file, with a link to each story.
+- **Folders** for the stories you save. The ones you've read can leave by themselves after a week or a month.
 - **Search** that also finds words inside your saved stories and your highlights.
 - **A briefing.** One tap reads you the weather, your calendar, and the top headlines from your own sites.
 - **Your stories on the home screen,** in a widget that wears your feed style or lets your wallpaper show.
 - **My radio** reads your saved articles aloud and plays new podcast episodes in between, with the screen off if you like. Tap **Play next** on a story, and it goes first. Videos have the button too, and those play one after the other in the feed.
-- **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, and more. Hold one to move it.
+- **Widgets** for the weather, your calendar, notes, world clocks, exchange rates, soccer scores, and more. Hold one to move it.
 - **Alerts,** if you want them, when a website, topic, channel, or podcast has something new. You turn them on one by one. With quiet hours on, nothing buzzes at night, and you get one summary in the morning.
 - **Something to read offline,** saved while you're on Wi-Fi.
 - **No tracking,** and no server of its own. Stories that Google marks as ads are hidden, unless you turn that off.

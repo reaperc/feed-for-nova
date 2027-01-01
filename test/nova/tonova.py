@@ -12,7 +12,7 @@ s=s.replace('a.requireViewById(R.id.btn_sign_in).performClick(); idle(); kept()'
 s=s.replace('void setupFoldsAway() throws Exception { fakeNet();','void setupFoldsAway() throws Exception { fakeNet(); app.getSharedPreferences("nocebo_feed_diagnostics",0).edit().clear().commit(); /* here the test itself has already bound it */')
 # This app counts its own versions: 40 is 1.0
 i=s.index('public void versionNames()'); j=s.index('\n',i); v=s[i:j]
-for x,y in (('"4.0",UP','"1.0",UP'),('"4.1",UP','"1.1",UP'),('"5.0",UP','"2.0",UP'),('"12.3",UP','"9.3",UP'),('"4.2",UP','"1.2",UP'),('"4.5",UP','"1.5",UP'),('"4.5",BuildConfig','"1.5",BuildConfig'),('"V4.5"','"V1.5"'),('"V4.4"','"V1.4"'),('"V4.3"','"V1.3"'),('"V4.2"','"V1.2"'),('"V4.1"','"V1.1"'),('"4.1"','"1.1"'),('assertNull("no old name",UP.number("V1.0"));','')): assert x in v,x; v=v.replace(x,y)
+for x,y in (('"4.0",UP','"1.0",UP'),('"4.1",UP','"1.1",UP'),('"5.0",UP','"2.0",UP'),('"12.3",UP','"9.3",UP'),('"4.2",UP','"1.2",UP'),('"4.6",UP','"1.6",UP'),('"4.6",BuildConfig','"1.6",BuildConfig'),('"V4.6"','"V1.6"'),('"V4.5"','"V1.5"'),('"V4.4"','"V1.4"'),('"V4.3"','"V1.3"'),('"V4.2"','"V1.2"'),('"V4.1"','"V1.1"'),('"4.1"','"1.1"'),('assertNull("no old name",UP.number("V1.0"));','')): assert x in v,x; v=v.replace(x,y)
 s=s[:i]+v+s[j:]
 i=s.rstrip().rindex('}'); s=s[:i]+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'nova_tests.txt')).read()+'}\n'
 open(sys.argv[2],'w').write(s)
