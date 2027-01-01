@@ -2,7 +2,7 @@
 
 [Back to the main page](../README.md)
 
-The code here is at the same level as Feed for Nocebo 4.8, and it builds both apps. Everything they share is in `app/src/main`. What's different for Nova is in `app/src/nova`, and those files take the place of the ones with the same name.
+The code here is at the same level as Feed for Nocebo 4.9, and it builds both apps. Everything they share is in `app/src/main`. What's different for Nova is in `app/src/nova`, and those files take the place of the ones with the same name.
 
 There is no Gradle project. `build.sh` builds the APK with Ubuntu's Android tools and the Kotlin compiler, and the top of the file lists what it needs. Put `LAUNCHER=nova` in front to get the Nova app:
 
