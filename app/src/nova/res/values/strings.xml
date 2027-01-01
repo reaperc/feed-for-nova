@@ -12,7 +12,8 @@
     <string name="step_launcher_not_installed">Nova Launcher isn\'t installed on this phone.</string>
     <string name="step_launcher_attach_error">The feed couldn\'t open: %1$s. Check that “Display over other apps” is allowed and Battery is set to Unrestricted, then force stop Nova.</string>
     <string name="action_open_launcher">Open Nova</string>
-    <string name="no_cards_body">Google didn\'t send any. Discover usually needs a Google sign-in, which is optional here. Google News and My feed work without it. If you\'re signed in, open Google settings and turn on “Show Discover on home page”.</string>
+    <string name="no_cards_body">Google didn\'t send any. Discover usually needs a Google sign-in inside the Feed for Nova app, which is optional here. Google News and My feed work without it.</string>
+    <string name="no_cards_body_signed_in">You\'re signed in, but Google didn\'t send any. Open Google settings and turn on “Show Discover on home page”. Google News and My feed work in the meantime.</string>
     <string name="alerts_not_allowed">Notifications are turned off for this app. Turn them on for Feed for Nova in Android\'s settings, then tap the alert again.</string>
     <string name="licenses_words">Feed for Nova is based on Nova Rediscovery Companion, which is shared under the MIT license below. It\'s an unofficial app. Nova and Google have no part in it.</string>
     <string name="style_message">My style for Feed for Nova: %1$s\nTo use it, open the app, go to Look, and tap Use a style code.</string>
