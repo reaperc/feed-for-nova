@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><b>Download</b></a> &nbsp;&nbsp; <a href="#where-it-stands">Where it stands</a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a>
+  <a href="../../releases"><b>Download</b></a> &nbsp;&nbsp; <a href="#where-it-stands">Where it stands</a> &nbsp;&nbsp; <a href="#before-you-sign-in-to-google">Before you sign in</a> &nbsp;&nbsp; <a href="docs/build.md">Build it</a> &nbsp;&nbsp; <a href="https://buymeacoffee.com/reaperc">Buy me a coffee</a>
 </p>
 
 > [!IMPORTANT]
@@ -165,6 +165,10 @@ Then save a new backup, so the app can keep it up to date.
 - [Known limits](docs/limits.md) covers what the app can't do.
 - [Build it yourself](docs/build.md) has the steps, and explains how the app connects to Nova.
 - [What's been tested](docs/testing.md), and what hasn't.
+
+## Buy me a coffee
+
+Enjoying your feed? You can [buy me a coffee](https://buymeacoffee.com/reaperc). It's a nice way to say thanks, and the app works the same either way.
 
 ## License
 
